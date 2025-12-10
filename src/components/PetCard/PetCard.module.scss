@@ -1,0 +1,376 @@
+// PetCard.module.scss
+
+
+$primary-color: #2196f3;
+$success-color: #4caf50;
+$warning-color: #ff9800;
+$error-color: #f44336;
+$text-color: #333;
+$border-radius: 12px;
+$box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+$transition: all 0.3s ease;
+
+
+.petCard {
+  border-radius: $border-radius;
+  overflow: hidden;
+  transition: $transition;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: white;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $box-shadow, 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  &.inactive {
+    opacity: 0.6;
+    filter: grayscale(0.8);
+    
+    &:hover {
+      transform: none;
+      box-shadow: $box-shadow;
+    }
+    
+    &::before {
+      content: "💤";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      z-index: 2;
+      opacity: 0.3;
+    }
+  }
+}
+
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+
+.avatarContainer {
+  position: relative;
+  margin-right: 16px;
+  
+  &:hover {
+    .avatar {
+      transform: scale(1.1) rotate(5deg);
+    }
+  }
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+
+.petInfo {
+  flex: 1;
+}
+
+.petName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.species {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-right: 8px;
+  backdrop-filter: blur(10px);
+}
+
+
+.cardContent {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.moodSection {
+  margin-bottom: 20px;
+}
+
+.moodLabel {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.moodValue {
+  font-weight: 600;
+  margin-left: 8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  
+
+  &[data-mood="happy"] {
+    background: #fff3cd;
+    color: #856404;
+  }
+  
+  &[data-mood="sad"] {
+    background: #d1ecf1;
+    color: #0c5460;
+  }
+  
+  &[data-mood="excited"] {
+    background: #f8d7da;
+    color: #721c24;
+  }
+  
+  &[data-mood="tired"] {
+    background: #e2e3e5;
+    color: #383d41;
+  }
+  
+  &[data-mood="neutral"] {
+    background: #d4edda;
+    color: #155724;
+  }
+}
+
+
+.moodIndicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    opacity: 0.3;
+  }
+  
+
+  &[data-mood="happy"] {
+    background: #ffeb3b;
+    
+    &::after {
+      background: #ffeb3b;
+    }
+  }
+  
+  &[data-mood="sad"] {
+    background: #2196f3;
+    
+    &::after {
+      background: #2196f3;
+    }
+  }
+  
+  &[data-mood="excited"] {
+    background: #ff5722;
+    
+    &::after {
+      background: #ff5722;
+    }
+  }
+  
+  &[data-mood="tired"] {
+    background: #9e9e9e;
+    
+    &::after {
+      background: #9e9e9e;
+    }
+  }
+  
+  &[data-mood="neutral"] {
+    background: #8bc34a;
+    
+    &::after {
+      background: #8bc34a;
+    }
+  }
+}
+
+
+.energySection {
+  margin-bottom: 24px;
+}
+
+.energyLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.energyValue {
+  font-weight: 600;
+  color: $text-color;
+}
+
+
+.energyBar {
+  height: 10px;
+  border-radius: 5px;
+  background: #e0e0e0;
+  overflow: hidden;
+  position: relative;
+}
+
+.energyFill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s ease;
+  
+  
+  &[data-energy="high"] {
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+  }
+  
+  &[data-energy="medium"] {
+    background: linear-gradient(90deg, #ff9800, #ffb74d);
+  }
+  
+  &[data-energy="low"] {
+    background: linear-gradient(90deg, #f44336, #ef5350);
+  }
+  
+  &[data-energy="critical"] {
+    background: linear-gradient(90deg, #d32f2f, #f44336);
+    animation: pulse 1.5s infinite;
+  }
+}
+
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+
+.levelSection {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.levelLabel {
+  font-size: 0.875rem;
+  color: #666;
+  margin-right: 8px;
+}
+
+.levelValue {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: $primary-color;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.actionsContainer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.skeleton {
+  animation: skeleton-loading 1.5s infinite;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeletonAvatar {
+  @extend .skeleton;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+.skeletonText {
+  @extend .skeleton;
+  height: 20px;
+  margin-bottom: 8px;
+  
+  &.short {
+    width: 60%;
+  }
+  
+  &.medium {
+    width: 80%;
+  }
+  
+  &.long {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .cardHeader {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .avatarContainer {
+    margin-right: 0;
+    margin-bottom: 12px;
+  }
+  
+  .petName {
+    font-size: 1.25rem;
+  }
+  
+  .actionsContainer {
+    flex-direction: column;
+  }
+}
+

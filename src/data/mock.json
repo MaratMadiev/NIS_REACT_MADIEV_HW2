@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "name": "Кибер-Кошька",
+    "species": "Кошка",
+    "mood": "happy",
+    "energy": 80,
+    "level": 5,
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=cybercat",
+    "isActive": true
+  },
+  {
+    "id": "2",
+    "name": "Нейропес Мухтар",
+    "species": "Собака",
+    "mood": "excited",
+    "energy": 60,
+    "level": 3,
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=neurodog",
+    "isActive": true
+  },
+  {
+    "id": "3",
+    "name": "Сава",
+    "species": "Птица",
+    "mood": "neutral",
+    "energy": 40,
+    "level": 2,
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=sava",
+    "isActive": true
+  },
+  {
+    "id": "4",
+    "name": "ГиперХуан",
+    "species": "Конь",
+    "mood": "happy",
+    "energy": 95,
+    "level": 8,
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=biounicorn",
+    "isActive": true
+  },
+  {
+    "id": "5",
+    "name": "Мехамяк",
+    "species": "Грызун",
+    "mood": "tired",
+    "energy": 25,
+    "level": 1,
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=mechamster",
+    "isActive": true
+  },
+  {
+    "id": "6",
+    "name": "Насарок",
+    "species": "Носорог",
+    "mood": "tired",
+    "energy": 0,
+    "level": 10,
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=rhino",
+    "isActive": false
+  }
+]
